@@ -1,12 +1,14 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Plane } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,6 +17,11 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [pathname])
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -25,6 +32,11 @@ export default function Navbar() {
     { name: 'Contact', href: '/contact' },
   ]
 
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname.startsWith(href)
+  }
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
@@ -34,20 +46,66 @@ export default function Navbar() {
       }`}
     >
       <nav className="w-full px-6 lg:px-12 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold gradient-text">
-            VyaTrips
+        {/* Logo — icon badge + wordmark + tagline, premium travel-brand lockup */}
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <span
+            className={`
+              relative flex items-center justify-center
+              w-11 h-11 rounded-2xl gradient-green
+              shadow-md transition-all duration-300
+              group-hover:shadow-glow group-hover:scale-105 group-hover:rotate-3
+            `}
+          >
+            <Plane
+              size={20}
+              strokeWidth={2.5}
+              className="text-white -rotate-45 transition-transform duration-300 group-hover:rotate-[-35deg]"
+            />
+          </span>
+
+          <span className="flex flex-col leading-none">
+            <span className="text-2xl font-extrabold tracking-wider font-serif italic gradient-text transition-transform duration-300 group-hover:scale-105">
+              Vya<span className="not-italic font-sans">Trips</span>
+            </span>
+            <span className="mt-1 text-[9px] uppercase tracking-[0.25em] font-semibold text-ink/40">
+              Travel &amp; Beyond
+            </span>
           </span>
         </Link>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav with Refined Typography & Tracking */}
         <ul className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.name}>
               <Link
                 href={link.href}
-                className="relative text-ink/60 font-medium text-sm transition-all duration-300 hover:text-primary after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+                className={`
+                  relative inline-flex items-center justify-center
+                  px-4 py-2
+                  text-xs uppercase tracking-widest font-semibold text-ink/70
+                  transition-all duration-300
+                  hover:text-primary
+
+                  before:absolute before:bottom-0 before:right-0
+                  before:h-0 before:w-0
+                  before:border-l-2 before:border-b-2
+                  before:border-transparent
+                  before:transition-all before:duration-300
+
+                  after:absolute after:top-0 after:right-0
+                  after:h-0 after:w-0
+                  after:border-t-2 after:border-r-2
+                  after:border-transparent
+                  after:transition-all after:duration-300
+
+                  hover:before:h-full hover:before:w-full
+                  hover:after:h-full hover:after:w-full
+
+                  hover:before:border-primary/40
+                  hover:after:border-primary/40
+
+                  ${isActive(link.href) ? 'text-primary font-bold' : ''}
+                `}
               >
                 {link.name}
               </Link>
@@ -55,11 +113,11 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA Button */}
+        {/* CTA Button with Enhanced Tracking */}
         <div className="hidden lg:block">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full gradient-green text-white px-6 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-glow hover:scale-105"
+            className="inline-flex items-center justify-center rounded-full gradient-green text-white px-7 py-3 text-xs uppercase tracking-widest font-bold transition-all duration-300 hover:shadow-glow hover:scale-105"
           >
             Book Now
           </Link>
@@ -86,7 +144,11 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="text-ink/70 text-base font-medium py-3 border-b border-border/50 hover:text-primary transition-colors"
+              className={`
+                text-ink/80 text-sm uppercase tracking-wider font-semibold py-3 border-b border-border/50 
+                hover:text-primary transition-colors
+                ${isActive(link.href) ? 'text-primary font-bold' : ''}
+              `}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}
@@ -94,7 +156,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full gradient-green text-white px-6 py-3 text-sm font-semibold mt-3 hover:shadow-glow transition-all"
+            className="inline-flex items-center justify-center rounded-full gradient-green text-white px-6 py-3 text-xs uppercase tracking-widest font-bold mt-4 hover:shadow-glow transition-all"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Book Now

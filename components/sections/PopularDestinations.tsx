@@ -3,37 +3,50 @@
 import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 
 const destinations = [
   {
     name: 'Andaman Islands',
-    location: 'Andaman & Nicobar',
+    duration: '6 DAYS TOUR',
+    description:
+      'Crystal-clear waters, coral reefs, and pristine beaches await. Explore Havelock Island, Radhanagar Beach, and enjoy world-class scuba diving in the Bay of Bengal.',
     image: 'https://images.unsplash.com/photo-1540202404-a2f29016b523?w=800&h=600&fit=crop',
   },
   {
     name: 'Kerala Backwaters',
-    location: 'Kerala, India',
+    duration: '5 DAYS TOUR',
+    description:
+      'Drift through tranquil canals on a traditional houseboat. Experience Ayurveda, spice plantations, and the untouched beauty of God\'s Own Country.',
     image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=800&h=600&fit=crop',
   },
   {
     name: 'Leh Ladakh',
-    location: 'Ladakh, India',
+    duration: '8 DAYS TOUR',
+    description:
+      'High-altitude deserts, ancient monasteries, and the mighty Himalayas. A journey through Pangong Lake, Nubra Valley, and breathtaking mountain passes.',
     image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&h=600&fit=crop',
   },
   {
     name: 'Goa Beaches',
-    location: 'Goa, India',
+    duration: '4 DAYS TOUR',
+    description:
+      'Sun-kissed shores, vibrant nightlife, and Portuguese heritage. Unwind on Baga Beach, explore Old Goa churches, and savor coastal Konkani cuisine.',
     image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&h=600&fit=crop',
   },
   {
     name: 'Royal Rajasthan',
-    location: 'Rajasthan, India',
+    duration: '7 DAYS TOUR',
+    description:
+      'Majestic forts, golden deserts, and royal palaces. Journey through Jaipur, Udaipur, and Jaisalmer for an unforgettable taste of India\'s regal past.',
     image: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800&h=600&fit=crop',
   },
   {
     name: 'Manali Valley',
-    location: 'Himachal Pradesh, India',
+    duration: '5 DAYS TOUR',
+    description:
+      'Snow-capped peaks, pine forests, and adventure sports. From Solang Valley to Rohtang Pass, experience the Himalayas at their most spectacular.',
     image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&h=600&fit=crop',
   },
 ]
@@ -104,7 +117,6 @@ export default function PopularDestinations() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-10 md:mb-14 lg:mb-16">
-          {/* Large Editorial Heading */}
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -115,9 +127,10 @@ export default function PopularDestinations() {
               fontFamily: "'Playfair Display', 'Georgia', serif",
             }}
           >
-            Explore India's Most Loved{' '}
+            Explore India&apos;s Most Loved{' '}
             <span style={{ color: '#0F766E' }}>Getaways</span>
           </motion.h2>
+          <p className="text-sm text-slate-400 mt-3">Hover over a destination to see details</p>
         </div>
 
         {/* Cards Grid */}
@@ -125,90 +138,88 @@ export default function PopularDestinations() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 lg:gap-7"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-7"
         >
           {destinations.map((dest, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              className="group relative"
-            >
-              {/* Card - full image with overlay */}
+            <motion.div key={index} variants={cardVariants} className="relative">
+              {/* Card - hover to reveal content */}
               <div
-                className="relative rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-500 ease-out
-                  hover:-translate-y-2 hover:shadow-[0_24px_80px_rgba(15,23,42,0.12),0_8px_24px_rgba(15,23,42,0.08)]
-                  shadow-[0_8px_32px_rgba(15,23,42,0.06),0_2px_8px_rgba(15,23,42,0.04)]
-                  cursor-pointer"
-                style={{ height: '280px' }}
+                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer select-none
+                  transition-all duration-400 ease-out
+                  hover:-translate-y-2
+                  shadow-[0_8px_32px_rgba(15,23,42,0.08),0_2px_8px_rgba(15,23,42,0.06)]
+                  hover:shadow-[0_24px_80px_rgba(15,23,42,0.18),0_8px_24px_rgba(15,23,42,0.12)]"
+                style={{ height: '420px' }}
               >
                 {/* Image */}
                 <img
                   src={dest.image}
                   alt={dest.name}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  draggable={false}
                 />
 
-                {/* Gradient overlay - darker at bottom for text readability */}
+                {/* Gradient overlay - fades in on hover */}
                 <div
-                  className="absolute inset-0 transition-opacity duration-500"
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-350 ease-out"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.65) 100%)',
+                      'linear-gradient(180deg, rgba(15,23,42,0.05) 0%, rgba(15,23,42,0.35) 45%, rgba(15,23,42,0.88) 100%)',
                   }}
                 />
 
-                {/* Hover overlay - slightly darker */}
-                <div
-                  className="absolute inset-0 transition-opacity duration-500 opacity-0 group-hover:opacity-100"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%)',
-                  }}
-                />
-
-                {/* Bottom Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 md:p-6 lg:p-7">
-                  {/* Location Label */}
-                  <div className="flex items-center gap-1.5 mb-1.5 sm:mb-2">
-                    <MapPin
-                      size={10}
-                      strokeWidth={1.5}
-                      style={{ color: 'rgba(255,255,255,0.6)' }}
-                    />
-                    <span
-                      className="text-[10px] sm:text-xs font-semibold tracking-[0.15em] uppercase"
-                      style={{ color: 'rgba(255,255,255,0.6)' }}
-                    >
-                      {dest.location}
-                    </span>
-                  </div>
-
-                  {/* Destination Name */}
-                  <h3
-                    className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold leading-tight line-clamp-2"
+                {/* Name label - visible by default, hides on hover */}
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 opacity-100 group-hover:opacity-0 transition-opacity duration-250 ease-out">
+                  <div
+                    className="inline-block px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold"
                     style={{
+                      backgroundColor: 'rgba(0,0,0,0.45)',
+                      backdropFilter: 'blur(8px)',
                       color: '#FFFFFF',
-                      fontFamily: "'Playfair Display', 'Georgia', serif",
                     }}
                   >
                     {dest.name}
-                  </h3>
+                  </div>
                 </div>
 
-                {/* Bottom Right Floating Circle Button */}
+                {/* Full Content - hidden by default, reveals on hover */}
                 <div
-                  className="absolute bottom-4 sm:bottom-5 md:bottom-6 lg:bottom-7 right-4 sm:right-5 md:right-6 lg:right-7 w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center shadow-lg transition-all duration-500 ease-out
-                    group-hover:scale-110 group-hover:shadow-[0_8px_24px_rgba(255,255,255,0.2)]"
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                  }}
+                  className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 opacity-0 translate-y-3
+                    group-hover:opacity-100 group-hover:translate-y-0
+                    transition-all duration-350 ease-out pointer-events-none group-hover:pointer-events-auto"
                 >
-                  <ArrowRight
-                    size={14}
-                    strokeWidth={2}
-                    style={{ color: '#0F766E' }}
-                    className="transition-transform duration-500 ease-out group-hover:translate-x-0.5"
-                  />
+                  <h3
+                    className="text-xl sm:text-2xl font-bold leading-tight mb-2"
+                    style={{ color: '#FFFFFF', fontFamily: "'Playfair Display', 'Georgia', serif" }}
+                  >
+                    {dest.name}
+                  </h3>
+
+                  <div
+                    className="text-[11px] sm:text-xs font-semibold tracking-[0.15em] uppercase pb-3 mb-3"
+                    style={{
+                      color: 'rgba(255,255,255,0.55)',
+                      borderBottom: '1px solid rgba(255,255,255,0.2)',
+                    }}
+                  >
+                    ({dest.duration})
+                  </div>
+
+                  <p
+                    className="text-xs sm:text-sm leading-relaxed mb-4 line-clamp-3"
+                    style={{ color: 'rgba(255,255,255,0.75)' }}
+                  >
+                    {dest.description}
+                  </p>
+
+                <Link
+  href="/packages"
+  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold tracking-wide uppercase transition-all duration-300 hover:gap-3 hover:shadow-lg"
+  style={{ backgroundColor: '#0F766E', color: '#FFFFFF' }}
+>
+  Book Now
+  <ArrowRight size={14} />
+</Link>
                 </div>
               </div>
             </motion.div>

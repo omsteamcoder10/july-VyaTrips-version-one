@@ -22,9 +22,9 @@ export default function ContactPage() {
         <ContactHero />
         <ContactInfo />
         <ContactForm />
-        <ContactMap />
-        <ContactFaq />
-        <ContactCTA />
+        {/* <ContactMap /> */}
+        {/* <ContactFaq /> */}
+        {/* <ContactCTA /> */}
       </main>
       <Footer />
     </>

@@ -77,34 +77,43 @@ export default function PackagesWhyChoose() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl p-5 sm:p-6 md:p-7 lg:p-8 transition-all duration-500 h-full
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative flex gap-4 sm:gap-5 rounded-2xl p-5 sm:p-6 md:p-7 transition-all duration-500 h-full overflow-hidden
+                    hover:shadow-[0_16px_40px_rgba(15,23,42,0.06)]"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E7ECF2',
+                    borderLeft: '4px solid #0F766E',
                   }}
                 >
                   <div
-                    className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full mb-3 sm:mb-4 transition-all duration-300
-                      group-hover:scale-110"
+                    className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full flex-shrink-0 transition-all duration-500
+                      group-hover:bg-[#0F766E]"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      backgroundColor: '#F0FDFA',
                     }}
                   >
-                    <Icon size={20} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    <Icon
+                      size={20}
+                      strokeWidth={1.75}
+                      className="transition-colors duration-500 group-hover:text-white"
+                      style={{ color: '#0F766E' }}
+                    />
                   </div>
-                  <h3
-                    className="text-sm sm:text-base md:text-lg font-bold mb-1.5 sm:mb-2"
-                    style={{ color: '#0F172A' }}
-                  >
-                    {feature.title}
-                  </h3>
-                  <p
-                    className="text-xs sm:text-sm leading-relaxed"
-                    style={{ color: '#64748B' }}
-                  >
-                    {feature.description}
-                  </p>
+
+                  <div className="flex-1 min-w-0">
+                    <h3
+                      className="text-sm sm:text-base md:text-lg font-bold mb-1.5 sm:mb-2"
+                      style={{ color: '#0F172A' }}
+                    >
+                      {feature.title}
+                    </h3>
+                    <p
+                      className="text-xs sm:text-sm leading-relaxed"
+                      style={{ color: '#64748B' }}
+                    >
+                      {feature.description}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             )

@@ -53,34 +53,48 @@ export default function PackagesCategories() {
                 className="group"
               >
                 <div
-                  className="relative rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 text-center transition-all duration-500 cursor-pointer
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative rounded-xl sm:rounded-2xl p-4 sm:p-5 transition-all duration-500 cursor-pointer overflow-hidden
+                    hover:shadow-[0_16px_40px_rgba(15,118,110,0.12)]"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1.5px solid #E2E8F0',
                   }}
                 >
+                  {/* Fill background sweep on hover */}
                   <div
-                    className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full mx-auto mb-2 sm:mb-3 transition-all duration-300
-                      group-hover:scale-110"
-                    style={{
-                      backgroundColor: '#EDF5FF',
-                    }}
-                  >
-                    <Icon size={18} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-out
+                      group-hover:scale-y-100"
+                    style={{ backgroundColor: '#0F766E' }}
+                  />
+
+                  <div className="relative flex flex-col items-center text-center">
+                    <div
+                      className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-lg mb-2 sm:mb-3 transition-all duration-500"
+                      style={{
+                        backgroundColor: 'transparent',
+                        border: '1.5px solid #0F766E',
+                      }}
+                    >
+                      <Icon
+                        size={16}
+                        strokeWidth={1.75}
+                        className="transition-colors duration-500 group-hover:text-white"
+                        style={{ color: '#0F766E' }}
+                      />
+                    </div>
+                    <h3
+                      className="text-xs sm:text-sm md:text-base font-semibold transition-colors duration-500 group-hover:text-white"
+                      style={{ color: '#0F172A' }}
+                    >
+                      {category.name}
+                    </h3>
+                    <p
+                      className="text-[10px] sm:text-xs transition-colors duration-500 group-hover:text-white/80"
+                      style={{ color: '#94A3B8' }}
+                    >
+                      {category.count} Packages
+                    </p>
                   </div>
-                  <h3
-                    className="text-xs sm:text-sm md:text-base font-semibold"
-                    style={{ color: '#0F172A' }}
-                  >
-                    {category.name}
-                  </h3>
-                  <p
-                    className="text-[10px] sm:text-xs"
-                    style={{ color: '#94A3B8' }}
-                  >
-                    {category.count} Packages
-                  </p>
                 </div>
               </motion.div>
             )

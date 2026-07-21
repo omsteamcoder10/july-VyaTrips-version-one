@@ -6,12 +6,12 @@ import { useInView } from 'framer-motion'
 import { Compass, Mountain, Waves, Building, Trees, Sun } from 'lucide-react'
 
 const regions = [
-  { icon: Sun, name: 'South India', count: 12, color: '#F4B740' },
-  { icon: Mountain, name: 'North India', count: 15, color: '#3B82F6' },
-  { icon: Waves, name: 'West India', count: 8, color: '#0F766E' },
-  { icon: Trees, name: 'East India', count: 6, color: '#10B981' },
-  { icon: Building, name: 'Heritage Sites', count: 10, color: '#8B5CF6' },
-  { icon: Compass, name: 'International', count: 9, color: '#EC4899' },
+  { icon: Sun, name: 'South India', count: 12 },
+  { icon: Mountain, name: 'North India', count: 15 },
+  { icon: Waves, name: 'West India', count: 8 },
+  { icon: Trees, name: 'East India', count: 6 },
+  { icon: Building, name: 'Heritage Sites', count: 10 },
+  { icon: Compass, name: 'International', count: 9 },
 ]
 
 export default function DestinationsRegions() {
@@ -71,34 +71,48 @@ export default function DestinationsRegions() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl p-5 sm:p-6 text-center transition-all duration-500 cursor-pointer
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative rounded-2xl pt-8 pb-5 sm:pb-6 px-5 sm:px-6 text-center transition-all duration-500 cursor-pointer
+                    hover:-translate-y-2"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
                   }}
                 >
+                  {/* Icon ring, half overlapping the card top edge */}
                   <div
-                    className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full mx-auto mb-3 transition-all duration-300
-                      group-hover:scale-110"
+                    className="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full transition-all duration-500
+                      group-hover:-translate-y-1"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      backgroundColor: '#0F766E',
+                      border: '4px solid #FFFFFF',
+                      boxShadow: '0 6px 16px rgba(15,118,110,0.25)',
                     }}
                   >
-                    <Icon size={22} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    <Icon size={20} strokeWidth={1.75} style={{ color: '#FFFFFF' }} />
                   </div>
-                  <h3
-                    className="text-sm sm:text-base font-semibold"
-                    style={{ color: '#0F172A' }}
-                  >
-                    {region.name}
-                  </h3>
-                  <p
-                    className="text-xs"
-                    style={{ color: '#94A3B8' }}
-                  >
-                    {region.count} Destinations
-                  </p>
+
+                  <div className="pt-2">
+                    <h3
+                      className="text-sm sm:text-base font-semibold mb-1"
+                      style={{ color: '#0F172A' }}
+                    >
+                      {region.name}
+                    </h3>
+                    <div
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full"
+                      style={{ backgroundColor: '#F0FDFA' }}
+                    >
+                      <span
+                        className="text-[11px] font-bold"
+                        style={{ color: '#0F766E' }}
+                      >
+                        {region.count}
+                      </span>
+                      <span className="text-[10px]" style={{ color: '#5F8A85' }}>
+                        Destinations
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             )

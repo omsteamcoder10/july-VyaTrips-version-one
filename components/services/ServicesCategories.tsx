@@ -6,14 +6,14 @@ import { useInView } from 'framer-motion'
 import { Plane, Hotel, Car, Map, Shield, Headset, Bus, Umbrella } from 'lucide-react'
 
 const categories = [
-  { icon: Plane, name: 'Flight Booking', count: 120, color: '#3B82F6' },
-  { icon: Hotel, name: 'Hotel Reservations', count: 85, color: '#0F766E' },
-  { icon: Car, name: 'Car Rentals', count: 45, color: '#F4B740' },
-  { icon: Bus, name: 'Bus Tickets', count: 60, color: '#8B5CF6' },
-  { icon: Map, name: 'Tour Packages', count: 180, color: '#EC4899' },
-  { icon: Shield, name: 'Travel Insurance', count: 30, color: '#10B981' },
-  { icon: Headset, name: '24/7 Support', count: 50, color: '#F59E0B' },
-  { icon: Umbrella, name: 'Custom Trips', count: 75, color: '#6366F1' },
+  { icon: Plane, name: 'Flight Booking', count: 120 },
+  { icon: Hotel, name: 'Hotel Reservations', count: 85 },
+  { icon: Car, name: 'Car Rentals', count: 45 },
+  { icon: Bus, name: 'Bus Tickets', count: 60 },
+  { icon: Map, name: 'Tour Packages', count: 180 },
+  { icon: Shield, name: 'Travel Insurance', count: 30 },
+  { icon: Headset, name: '24/7 Support', count: 50 },
+  { icon: Umbrella, name: 'Custom Trips', count: 75 },
 ]
 
 export default function ServicesCategories() {
@@ -73,34 +73,48 @@ export default function ServicesCategories() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl p-5 sm:p-6 text-center transition-all duration-500 cursor-pointer
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative rounded-2xl p-[1.5px] transition-all duration-500 cursor-pointer
+                    hover:-translate-y-2"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    background: 'linear-gradient(145deg, #CCFBF1, #FFFFFF 40%, #FFFFFF 60%, #CCFBF1)',
                   }}
                 >
                   <div
-                    className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full mx-auto mb-3 transition-all duration-300
-                      group-hover:scale-110"
+                    className="relative rounded-2xl p-5 sm:p-6 text-center h-full transition-all duration-500"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      backgroundColor: '#FFFFFF',
                     }}
                   >
-                    <Icon size={22} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    {/* Soft glow blob behind icon */}
+                    <div
+                      className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full blur-xl transition-opacity duration-500 opacity-0 group-hover:opacity-100"
+                      style={{ backgroundColor: '#0F766E', opacity: 0.15 }}
+                    />
+
+                    <div
+                      className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full mx-auto mb-3 transition-all duration-500
+                        group-hover:scale-110"
+                      style={{
+                        background: 'linear-gradient(135deg, #0F766E, #14b8a6)',
+                        boxShadow: '0 6px 16px rgba(15,118,110,0.25)',
+                      }}
+                    >
+                      <Icon size={20} strokeWidth={1.75} style={{ color: '#FFFFFF' }} />
+                    </div>
+
+                    <h3
+                      className="relative text-sm sm:text-base font-semibold"
+                      style={{ color: '#0F172A' }}
+                    >
+                      {category.name}
+                    </h3>
+                    <p
+                      className="relative text-xs"
+                      style={{ color: '#0F766E' }}
+                    >
+                      {category.count}+ Services
+                    </p>
                   </div>
-                  <h3
-                    className="text-sm sm:text-base font-semibold"
-                    style={{ color: '#0F172A' }}
-                  >
-                    {category.name}
-                  </h3>
-                  <p
-                    className="text-xs"
-                    style={{ color: '#94A3B8' }}
-                  >
-                    {category.count} Services
-                  </p>
                 </div>
               </motion.div>
             )

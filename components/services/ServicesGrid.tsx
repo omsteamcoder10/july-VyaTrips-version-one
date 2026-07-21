@@ -79,21 +79,23 @@ export default function ServicesGrid() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-all duration-500 h-full
-                    hover:-translate-y-2 hover:shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
+                  className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-all duration-500 h-full flex flex-col overflow-hidden
+                    hover:-translate-y-2"
                   style={{
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    border: '1px solid #E2E8F0',
+                    borderBottom: '3px solid #0F766E',
                   }}
                 >
                   <div
-                    className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl mb-4 transition-all duration-300
-                      group-hover:scale-110 group-hover:shadow-[0_8px_24px_rgba(59,130,246,0.15)]"
+                    className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl mb-4 transition-all duration-500
+                      group-hover:scale-110 group-hover:rotate-3"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      backgroundColor: '#0F766E',
+                      boxShadow: '0 8px 20px rgba(15,118,110,0.25)',
                     }}
                   >
-                    <Icon size={24} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    <Icon size={24} strokeWidth={1.75} style={{ color: '#FFFFFF' }} />
                   </div>
 
                   <h3
@@ -113,14 +115,15 @@ export default function ServicesGrid() {
                     {service.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  <div className="flex flex-wrap gap-2 mb-5">
                     {service.features.map((feature, fIndex) => (
                       <span
                         key={fIndex}
                         className="px-3 py-1 rounded-full text-[10px] sm:text-xs font-medium"
                         style={{
-                          backgroundColor: '#EDF5FF',
-                          color: '#3B82F6',
+                          backgroundColor: '#F0FDFA',
+                          color: '#0F766E',
+                          border: '1px solid #CCFBF1',
                         }}
                       >
                         {feature}
@@ -128,14 +131,27 @@ export default function ServicesGrid() {
                     ))}
                   </div>
 
-                  <button
-                    className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300
-                      group-hover:translate-x-1"
-                    style={{ color: '#0F766E' }}
-                  >
-                    Learn More
-                    <ArrowRight size={14} />
-                  </button>
+                  <div className="mt-auto flex items-center justify-between pt-4" style={{ borderTop: '1px solid #F1F5F9' }}>
+                    <span
+                      className="text-sm font-semibold"
+                      style={{ color: '#0F172A' }}
+                    >
+                      Learn More
+                    </span>
+                    <div
+                      className="flex items-center justify-center w-9 h-9 rounded-full transition-all duration-500
+                        group-hover:bg-[#0F766E] group-hover:translate-x-1"
+                      style={{
+                        backgroundColor: '#F0FDFA',
+                      }}
+                    >
+                      <ArrowRight
+                        size={15}
+                        className="transition-colors duration-500 group-hover:text-white"
+                        style={{ color: '#0F766E' }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             )

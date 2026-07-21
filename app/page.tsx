@@ -10,6 +10,9 @@ import DomesticTours from '@/components/sections/DomesticTours'
 import CorporateTravel from '@/components/sections/CorporateTravel'
 import Testimonials from '@/components/sections/Testimonials'
 import BookingBanner from '@/components/sections/BookingBanner'
+import DestinationCategories from '@/components/sections/DestinationCategories'
+import FeaturedOfferBanner from '@/components/sections/FeaturedOfferBanner'
+import AboutUs from '@/components/sections/AboutUs'
 
 export default function Home() {
   return (
@@ -17,12 +20,18 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <TravelSearch />
-        <StatsSection />
+              <DestinationCategories />
+              {/* <AboutUs /> */}
+
+        {/* <TravelSearch /> */}
         <WhyChooseUs />
+        <FeaturedOfferBanner />
+                        <StatsSection />
+
         <PopularDestinations />
         <DomesticTours />
         <CorporateTravel />
+
         <Testimonials />
         <BookingBanner />
       </main>

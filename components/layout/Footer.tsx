@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-white/70">
       <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-5">
@@ -41,36 +41,27 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
-          <div>
-            <h3 className="text-white font-semibold mb-5">Support</h3>
-            <ul className="space-y-3">
-              {['FAQ', 'Terms & Conditions', 'Privacy Policy', 'Cancellation Policy', 'Blog'].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="flex items-center gap-2 text-sm text-white/60 hover:text-accent transition-colors">
-                    <ChevronRight size={12} />
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Contact */}
           <div>
             <h3 className="text-white font-semibold mb-5">Contact Us</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="mt-1 text-accent shrink-0" />
-                <span className="text-sm text-white/60">123 Travel Street, New York, NY 10001</span>
+                <span className="text-sm text-white/60">
+                  Quickwave Technologies Pvt Ltd, # 50, VRS Building, 7th Main, 6th Cross, Hongasandra Road, Garvebhavi Palya, Bengaluru, Karnataka - 560068, India
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={16} className="text-accent shrink-0" />
-                <span className="text-sm text-white/60">+1 (555) 123-4567</span>
+                <a href="tel:+916360499122" className="text-sm text-white/60 hover:text-accent transition-colors">
+                  +91 63604 99122
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={16} className="text-accent shrink-0" />
-                <span className="text-sm text-white/60">info@vyatrips.com</span>
+                <a href="mailto:info@vyatrips.in" className="text-sm text-white/60 hover:text-accent transition-colors">
+                  info@vyatrips.in
+                </a>
               </li>
             </ul>
           </div>
@@ -80,7 +71,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-white/40">
-            © 2026 VyaTrips. All rights reserved.
+            © 2026 VyaTrips.in. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="#" className="text-xs text-white/40 hover:text-accent transition-colors">Privacy Policy</Link>

@@ -95,34 +95,46 @@ export default function DestinationsWhyVisit() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl p-6 sm:p-8 transition-all duration-500 h-full
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative rounded-2xl p-6 sm:p-8 transition-all duration-500 h-full overflow-hidden cursor-pointer"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
                   }}
                 >
+                  {/* Full background fill sweep on hover */}
                   <div
-                    className="flex items-center justify-center w-12 h-12 rounded-full mb-4 transition-all duration-300
-                      group-hover:scale-110"
-                    style={{
-                      backgroundColor: '#EDF5FF',
-                    }}
-                  >
-                    <Icon size={22} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    className="absolute inset-0 origin-top-left scale-0 transition-transform duration-500 ease-out rounded-2xl
+                      group-hover:scale-150"
+                    style={{ backgroundColor: '#0F766E' }}
+                  />
+
+                  <div className="relative">
+                    <div
+                      className="flex items-center justify-center w-12 h-12 rounded-xl mb-4 transition-all duration-500"
+                      style={{
+                        backgroundColor: '#F0FDFA',
+                      }}
+                    >
+                      <Icon
+                        size={22}
+                        strokeWidth={1.75}
+                        className="transition-colors duration-500 group-hover:text-[#0F766E]"
+                        style={{ color: '#0F766E' }}
+                      />
+                    </div>
+                    <h3
+                      className="text-base sm:text-lg font-bold mb-2 transition-colors duration-500 group-hover:text-white"
+                      style={{ color: '#0F172A' }}
+                    >
+                      {reason.title}
+                    </h3>
+                    <p
+                      className="text-sm leading-relaxed transition-colors duration-500 group-hover:text-white/85"
+                      style={{ color: '#64748B' }}
+                    >
+                      {reason.description}
+                    </p>
                   </div>
-                  <h3
-                    className="text-base sm:text-lg font-bold mb-2"
-                    style={{ color: '#0F172A' }}
-                  >
-                    {reason.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: '#64748B' }}
-                  >
-                    {reason.description}
-                  </p>
                 </div>
               </motion.div>
             )

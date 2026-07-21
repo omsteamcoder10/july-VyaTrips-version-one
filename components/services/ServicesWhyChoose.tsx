@@ -95,22 +95,34 @@ export default function ServicesWhyChoose() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl p-6 sm:p-8 transition-all duration-500 h-full
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative p-6 sm:p-8 transition-all duration-500 h-full overflow-hidden
+                    hover:-translate-y-2"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    clipPath: 'polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%)',
                   }}
                 >
+                  {/* Diagonal corner fill */}
                   <div
-                    className="flex items-center justify-center w-12 h-12 rounded-full mb-4 transition-all duration-300
+                    className="absolute top-0 right-0 w-7 h-7 transition-all duration-500 group-hover:w-9 group-hover:h-9"
+                    style={{
+                      backgroundColor: '#0F766E',
+                      clipPath: 'polygon(100% 0, 0 0, 100% 100%)',
+                    }}
+                  />
+
+                  <div
+                    className="flex items-center justify-center w-12 h-12 rounded-xl mb-4 transition-all duration-500
                       group-hover:scale-110"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      backgroundColor: '#F0FDFA',
+                      border: '1px solid #CCFBF1',
                     }}
                   >
-                    <Icon size={22} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    <Icon size={22} strokeWidth={1.75} style={{ color: '#0F766E' }} />
                   </div>
+
                   <h3
                     className="text-base sm:text-lg font-bold mb-2"
                     style={{ color: '#0F172A' }}

@@ -5,6 +5,8 @@ import { useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { Send } from 'lucide-react'
 
+const WHATSAPP_NUMBER = '916360499122' // country code + number, no + or spaces
+
 export default function ContactForm() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(sectionRef, { once: true, margin: '-50px' })
@@ -23,14 +25,37 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Form submission logic would go here
-    console.log('Form submitted:', formData)
+
+    const subjectLabels: Record<string, string> = {
+      booking: 'Booking Inquiry',
+      customization: 'Custom Trip Request',
+      support: 'Support',
+      feedback: 'Feedback',
+      other: 'Other',
+    }
+
+    const messageLines = [
+      `*New Enquiry from VyaTrips Website*`,
+      ``,
+      `*Name:* ${formData.name}`,
+      `*Email:* ${formData.email}`,
+      formData.phone ? `*Phone:* ${formData.phone}` : null,
+      `*Subject:* ${subjectLabels[formData.subject] || formData.subject}`,
+      ``,
+      `*Message:*`,
+      formData.message,
+    ].filter(Boolean)
+
+    const whatsappMessage = encodeURIComponent(messageLines.join('\n'))
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`
+
+    window.open(whatsappUrl, '_blank')
   }
 
   return (
     <section
       ref={sectionRef}
-      className="relative pt-14 pb-14 sm:pt-16 sm:pb-16 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24 overflow-hidden"
+      className="relative pt-4 pb-14 sm:pt-6 sm:pb-16 md:pt-8 md:pb-20 lg:pt-10 lg:pb-24 overflow-hidden"
       style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,16 +66,6 @@ export default function ContactForm() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4"
           >
-            <span
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ backgroundColor: '#0F766E' }}
-            />
-            <span
-              className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase"
-              style={{ color: '#0F766E' }}
-            >
-              Send a Message
-            </span>
           </motion.div>
 
           <motion.h2

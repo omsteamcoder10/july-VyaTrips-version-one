@@ -67,30 +67,42 @@ export default function AboutMission() {
                 className="group"
               >
                 <div
-                  className="relative rounded-2xl p-5 sm:p-6 md:p-7 lg:p-8 transition-all duration-500 h-full
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative rounded-2xl p-6 sm:p-7 md:p-8 transition-all duration-500 h-full overflow-hidden
+                    hover:-translate-y-2"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E7ECF2',
+                    boxShadow: '0 4px 16px rgba(15,23,42,0.04)',
                   }}
                 >
+                  {/* Top accent bar - grows on hover */}
                   <div
-                    className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full mb-3 sm:mb-4 transition-all duration-300
-                      group-hover:scale-110"
+                    className="absolute top-0 left-0 h-1 w-8 transition-all duration-500 group-hover:w-full rounded-full"
+                    style={{ backgroundColor: '#0F766E' }}
+                  />
+
+                  <div
+                    className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl mb-4 sm:mb-5 transition-all duration-500
+                      group-hover:scale-110 group-hover:rotate-3"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      background: 'linear-gradient(135deg, #0F766E 0%, #115E59 100%)',
+                      boxShadow: '0 8px 20px rgba(15,118,110,0.25)',
                     }}
                   >
-                    <Icon size={20} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    <Icon size={22} strokeWidth={1.75} style={{ color: '#FFFFFF' }} />
                   </div>
+
                   <h3
-                    className="text-sm sm:text-base md:text-lg font-bold mb-1.5 sm:mb-2"
-                    style={{ color: '#0F172A' }}
+                    className="relative text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-2.5"
+                    style={{
+                      color: '#0F172A',
+                      fontFamily: "'Playfair Display', 'Georgia', serif",
+                    }}
                   >
                     {item.title}
                   </h3>
                   <p
-                    className="text-xs sm:text-sm leading-relaxed"
+                    className="relative text-xs sm:text-sm leading-relaxed"
                     style={{ color: '#64748B' }}
                   >
                     {item.description}

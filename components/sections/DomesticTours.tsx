@@ -263,7 +263,7 @@ export default function DomesticTours() {
         </motion.div>
 
         {/* Bottom CTA */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.8 }}
@@ -286,7 +286,7 @@ export default function DomesticTours() {
               style={{ color: '#0F766E' }}
             />
           </button>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   )

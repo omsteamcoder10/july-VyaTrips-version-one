@@ -10,25 +10,21 @@ const steps = [
     icon: Search,
     title: 'Search & Explore',
     description: 'Browse our curated collection of destinations and services.',
-    number: '01',
   },
   {
     icon: Calendar,
     title: 'Plan Your Trip',
     description: 'Customize your itinerary with our expert travel planners.',
-    number: '02',
   },
   {
     icon: CreditCard,
     title: 'Book & Confirm',
     description: 'Secure your booking with instant confirmation and peace of mind.',
-    number: '03',
   },
   {
     icon: CheckCircle,
     title: 'Enjoy Your Journey',
     description: 'Experience a seamless, memorable journey with 24/7 support.',
-    number: '04',
   },
 ]
 
@@ -89,51 +85,44 @@ export default function ServicesProcess() {
                 className="relative group"
               >
                 <div
-                  className="relative rounded-2xl p-6 sm:p-8 text-center transition-all duration-500
-                    hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(15,23,42,0.06)]"
+                  className="relative rounded-2xl p-6 sm:p-8 text-center transition-all duration-500 overflow-hidden
+                    hover:-translate-y-2"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid rgba(231,238,242,0.6)',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
                   }}
                 >
-                  {/* Step Number */}
                   <div
-                    className="absolute -top-3 -right-3 text-xs font-bold"
-                    style={{ color: '#94A3B8' }}
-                  >
-                    {step.number}
-                  </div>
-
-                  <div
-                    className="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto mb-4 transition-all duration-300
+                    className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto mb-4 transition-all duration-500
                       group-hover:scale-110"
                     style={{
-                      backgroundColor: '#EDF5FF',
+                      backgroundColor: '#0F766E',
+                      boxShadow: '0 8px 20px rgba(15,118,110,0.25)',
                     }}
                   >
-                    <Icon size={24} strokeWidth={1.5} style={{ color: '#3B82F6' }} />
+                    <Icon size={24} strokeWidth={1.75} style={{ color: '#FFFFFF' }} />
                   </div>
 
                   <h3
-                    className="text-base sm:text-lg font-bold mb-2"
+                    className="relative text-base sm:text-lg font-bold mb-2"
                     style={{ color: '#0F172A' }}
                   >
                     {step.title}
                   </h3>
 
                   <p
-                    className="text-sm leading-relaxed"
+                    className="relative text-sm leading-relaxed"
                     style={{ color: '#64748B' }}
                   >
                     {step.description}
                   </p>
 
-                  {/* Connector line */}
+                  {/* Connector line - dashed teal */}
                   {index < steps.length - 1 && (
                     <div
-                      className="hidden lg:block absolute top-1/2 -right-4 w-8 h-[2px]"
+                      className="hidden lg:block absolute top-16 sm:top-[4.5rem] -right-4 w-8 border-t-2 border-dashed"
                       style={{
-                        backgroundColor: 'rgba(231,238,242,0.8)',
+                        borderColor: '#99E4D9',
                       }}
                     />
                   )}
